@@ -1,10 +1,49 @@
-﻿namespace battleship_console
+﻿using System;
+
+namespace battleship_console
 {
     internal class Program
     {
+        const int BOARD_SIZE = 5;  // constant integer representing the size of the board (5x5), 'const' for fixed value that cannot be changed
+        const char WATER = '~';
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            char[,] board = CreateEmptyBoard();  // board is a 2D array of characters representing the game board, initialized by calling CreateEmptyBoard()
+            PrintBoard(board);  // methods are called to print the board to the console
+        }
+        
+        // Create an empty 5x5 grid board with water symbols represented by '~'
+        // This method is static, meaning it belongs to the Program class itself
+        // rather than to an instance of it, so it can be called without using "new".
+        // If not static, it would require creating an instance of the Program class
+        // to call it, which is unnecessary for this simple program.
+        static char[,] CreateEmptyBoard()  // static method that returns a 2D array of characters, representing the game board
+        {
+            char[,] board = new char[BOARD_SIZE, BOARD_SIZE];  // Allocates memory for a 5x5 grid of characters
+            // Loop that fills the board with water symbols
+            // outer loop iterates over each row, inner loop over each column
+            for (int row = 0; row < BOARD_SIZE; row++)
+            {
+                for (int col = 0; col < BOARD_SIZE; col++)  // BOARD_SIZE = 5, so it goes from 0 to 4
+                {
+                    board[row, col] = WATER; // WATER = '~'
+                }
+            }
+            // Returns the finished board
+            return board;
+        }
+
+        // Prints the board to the console with a space between each character for better readability
+        static void PrintBoard(char[,] board)
+        {
+            for(int row = 0; row < BOARD_SIZE; row++)
+            {
+                for (int col = 0; col < BOARD_SIZE; col++)
+                {
+                    Console.Write(board[row, col] + " ");
+                }
+                Console.WriteLine();
+            }
         }
     }
 }
