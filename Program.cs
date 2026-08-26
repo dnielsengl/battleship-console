@@ -23,6 +23,11 @@ namespace battleship_console
 
             Shoot(board, row, col);
 
+            if (AllShipsSunk(board))
+            {
+                Console.WriteLine("Congratulations! You sank all the ships!");
+            }
+
             PrintBoard(board);
             Console.ReadLine();
         }
@@ -77,6 +82,21 @@ namespace battleship_console
                 board[row, col] = MISS;
                 Console.WriteLine("MISS!");
             }
+        }
+
+        static bool AllShipsSunk(char[,] board)
+        {
+            for(int row = 0; row < BOARD_SIZE; row++)
+            {
+                for(int col = 0; col < BOARD_SIZE; col++)
+                {
+                    if (board[row, col] == SHIP)
+                    {
+                        return false; // found a ship cell that hasn't been hit yet
+                    }
+                }
+            }
+            return true; // no more ship cells found - all ships are sunk
         }
 
         // Prints the board to the console with a space between each character for better readability
