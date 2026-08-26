@@ -6,10 +6,13 @@ namespace battleship_console
     {
         const int BOARD_SIZE = 5;  // constant integer representing the size of the board (5x5), 'const' for fixed value that cannot be changed
         const char WATER = '~';
+        const char SHIP = 'S';
         static void Main(string[] args)
         {
             char[,] board = CreateEmptyBoard();  // board is a 2D array of characters representing the game board, initialized by calling CreateEmptyBoard()
+            PlaceShips(board);
             PrintBoard(board);  // methods are called to print the board to the console
+            Console.ReadLine();
         }
         
         // Create an empty 5x5 grid board with water symbols represented by '~'
@@ -33,6 +36,22 @@ namespace battleship_console
             return board;
         }
 
+        static void PlaceShips(char[,] board)
+        {
+            // ship1
+            board[0, 0] = SHIP;
+            board[0, 1] = SHIP;
+
+            // ship2
+
+            board[1, 4] = SHIP;
+            board[2, 4] = SHIP;
+
+            // Ship3
+            board[3, 1] = SHIP;
+            board[3, 2] = SHIP;
+            board[3, 3] = SHIP;
+        }
         // Prints the board to the console with a space between each character for better readability
         static void PrintBoard(char[,] board)
         {
