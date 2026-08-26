@@ -7,11 +7,23 @@ namespace battleship_console
         const int BOARD_SIZE = 5;  // constant integer representing the size of the board (5x5), 'const' for fixed value that cannot be changed
         const char WATER = '~';
         const char SHIP = 'S';
+        const char HIT = 'X';
+        const char MISS = 'O';
         static void Main(string[] args)
         {
             char[,] board = CreateEmptyBoard();  // board is a 2D array of characters representing the game board, initialized by calling CreateEmptyBoard()
             PlaceShips(board);
             PrintBoard(board);  // methods are called to print the board to the console
+
+            Console.Write("Enter row (0-4): ");
+            int row = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter column (0-4):");
+            int col = int.Parse(Console.ReadLine());
+
+            Shoot(board, row, col);
+
+            PrintBoard(board);
             Console.ReadLine();
         }
         
@@ -52,6 +64,21 @@ namespace battleship_console
             board[3, 2] = SHIP;
             board[3, 3] = SHIP;
         }
+
+        static void Shoot(char[,] board, int row, int col)
+        {
+            if(board[row, col] == SHIP)
+            {
+                board[row, col] = HIT;
+                Console.WriteLine("HIT!");
+            }
+            else
+            {
+                board[row, col] = MISS;
+                Console.WriteLine("MISS!");
+            }
+        }
+
         // Prints the board to the console with a space between each character for better readability
         static void PrintBoard(char[,] board)
         {
