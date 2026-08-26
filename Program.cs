@@ -13,22 +13,23 @@ namespace battleship_console
         {
             char[,] board = CreateEmptyBoard();  // board is a 2D array of characters representing the game board, initialized by calling CreateEmptyBoard()
             PlaceShips(board);
-            PrintBoard(board);  // methods are called to print the board to the console
-
-            Console.Write("Enter row (0-4): ");
-            int row = int.Parse(Console.ReadLine());
-
-            Console.Write("Enter column (0-4):");
-            int col = int.Parse(Console.ReadLine());
-
-            Shoot(board, row, col);
-
-            if (AllShipsSunk(board))
+            
+            while (!AllShipsSunk(board))
             {
-                Console.WriteLine("Congratulations! You sank all the ships!");
-            }
+                Console.Clear();
+                PrintBoard(board);  // methods are called to print the board to the console
 
+                Console.Write("Enter row (0-4): ");
+                int row = int.Parse(Console.ReadLine());
+
+                Console.Write("Enter column (0-4):");
+                int col = int.Parse(Console.ReadLine());
+
+                Shoot(board, row, col);
+            }
+            
             PrintBoard(board);
+            Console.WriteLine("Congratulations! You sank all the ships!");
             Console.ReadLine();
         }
         
